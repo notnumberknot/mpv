@@ -2048,7 +2048,7 @@ set_pos_done:
         } else if (w32->opts->window_maximized && !w32->current_fs) {
             ShowWindow(w32->window, SW_SHOWMAXIMIZED);
         } else {
-            ShowWindow(w32->window, SW_SHOW);
+            ShowWindow(w32->window, w32->opts->focus_on ? SW_SHOW : SW_SHOWNA);;
         }
 
         // DWMWA_EXTENDED_FRAME_BOUNDS doesn't work when the window was not yet
